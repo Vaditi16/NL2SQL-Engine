@@ -1,22 +1,43 @@
 
+# from google import genai
+# from sqlalchemy import create_engine, inspect
+# import sqlglot
+import os
 
+from dotenv import load_dotenv
 from google import genai
 from sqlalchemy import create_engine, inspect
 import sqlglot
 
+# Load environment variables from .env
+load_dotenv()
 # ---------------------------------
 # GEMINI CLIENT
 # ---------------------------------
 
+# client = genai.Client(
+#     api_key="PASTE_YOUR_GEMINI_KEY_HERE"
+# )
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+if not GEMINI_API_KEY:
+    raise ValueError("Gemini API key not found in .env file")
+
 client = genai.Client(
-    api_key="AIzaSyDWsnXYdFHVCzEzmo6kxB3oSTOBpkXoucc"
+    api_key=GEMINI_API_KEY
 )
 
 # ---------------------------------
 # DATABASE CONNECTION
 # ---------------------------------
 
-DATABASE_URL = "mysql+pymysql://root:%40diti16_rootAU@localhost/company"
+# DATABASE_URL = "mysql+pymysql://root:YOUR_PASSWORD@localhost/company"
+
+# engine = create_engine(DATABASE_URL)
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+if not DATABASE_URL:
+    raise ValueError("Database URL not found in .env file")
 
 engine = create_engine(DATABASE_URL)
 
